@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>AE Civil PYQ Mock Suite</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Subtle SVG icon sprite (100% offline) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+      <symbol id="i-star-fill" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-bookmark-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+      <symbol id="i-portrait" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+      <symbol id="i-landscape" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="15" y1="5" x2="15" y2="19"/></symbol>
+      <symbol id="i-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></symbol>
+      <symbol id="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="2"/><rect x="14" y="8" width="8" height="12" rx="1.5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></symbol>
+      <symbol id="i-clear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></symbol>
+      <symbol id="i-formula" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l7 8-7 8h12"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ==================== AUTH VIEW (LOGIN / SIGN UP) ==================== -->
+  <div id="authView" class="auth-view" hidden>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark auth-mark" aria-hidden="true">AE</div>
+        <h1>AE Civil PYQ Mocks</h1>
+        <p>39 mocks &middot; 2,682 questions &middot; Private dashboard &amp; cloud sync across phone and desktop.</p>
+      </div>
+
+      <div class="segmented" id="authModeSeg" role="tablist">
+        <button type="button" data-auth-mode="signin" class="active">Sign In</button>
+        <button type="button" data-auth-mode="signup">Create Account</button>
+      </div>
+
+      <div id="authAlert" class="auth-alert" hidden role="alert"></div>
+
+      <form id="authForm" class="auth-form" autocomplete="on">
+        <div class="auth-field" id="authNameField" hidden>
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="e.g. Durgesh" autocomplete="name">
+        </div>
+        <div class="auth-field">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="auth-field" id="authPassField">
+          <label for="authPass">Password</label>
+          <input type="password" id="authPass" placeholder="Minimum 6 characters" required minlength="6" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary auth-submit" id="authSubmitBtn">Sign In</button>
+      </form>
+
+      <div class="auth-links">
+        <button type="button" class="auth-link" id="authForgotBtn">Forgot password?</button>
+        <button type="button" class="auth-link" id="authOfflineBtn">Continue offline (this device)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIBRARY VIEW ==================== -->
+  <div id="libraryView" class="view" hidden>
+    <header class="lib-header">
+      <div class="lib-header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">AE</div>
+          <div class="brand-text">
+            <h1>AE Civil PYQ Mocks</h1>
+            <p id="libSubtitle">39 Mocks &middot; 2,682 Qs &middot; Offline</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="libRandomBtn" title="Pick a random unattempted mock" aria-label="Random mock">
+            <svg class="ic"><use href="#i-shuffle"/></svg>
+          </button>
+          <button class="icon-btn" id="libThemeBtn" title="Switch theme (Dark / Light / Sepia)" aria-label="Switch theme">
+            <svg class="ic"><use href="#i-sun"/></svg>
+          </button>
+          <button class="icon-btn" id="libBackupBtn" title="Backup / Restore progress" aria-label="Backup and restore">
+            <svg class="ic"><use href="#i-download"/></svg>
+          </button>
+          <button class="account-btn" id="libAccountBtn" title="Account &amp; Sync" aria-label="Account and sync">
+            <span class="account-avatar" id="libAccountAvatar">U</span>
+            <span class="sync-dot" id="libSyncDot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="lib-main">
+      <!-- Stats Overview -->
+      <section class="stats-strip" aria-label="Overall progress">
+        <div class="stat-card">
+          <span class="stat-label">Completed</span>
+          <strong class="stat-value" id="statCompleted">0 / 39</strong>
+          <div class="stat-bar"><span id="statCompletedBar" style="width:0%"></span></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Attempted Qs</span>
+          <strong class="stat-value" id="statAttempted">0</strong>
+          <span class="stat-sub" id="statAttemptedSub">of 2,682 total</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Accuracy</span>
+          <strong class="stat-value" id="statAccuracy">&mdash;</strong>
+          <span class="stat-sub" id="statAccuracySub">submitted &amp; practice</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Saved / Bookmarked</span>
+          <strong class="stat-value" id="statBookmarked">0</strong>
+          <span class="stat-sub" id="statInProgressSub">0 in progress</span>
+        </div>
+      </section>
+
+      <!-- Continue In-Progress Banner -->
+      <section id="continueCard" class="continue-card" hidden></section>
+
+      <!-- Filter & Search Controls -->
+      <section class="lib-controls">
+        <div class="tabs-scroll" role="tablist" aria-label="Mock category">
+          <button class="tab-btn active" data-tab="all" role="tab" aria-selected="true">All <span class="tab-count" id="cntAll">39</span></button>
+          <button class="tab-btn" data-tab="full" role="tab" aria-selected="false">Full Mocks <span class="tab-count" id="cntFull">10</span></button>
+          <button class="tab-btn" data-tab="subject" role="tab" aria-selected="false">Subject Wise <span class="tab-count" id="cntSubject">29</span></button>
+          <button class="tab-btn" data-tab="progress" role="tab" aria-selected="false">In Progress <span class="tab-count" id="cntProgress">0</span></button>
+          <button class="tab-btn" data-tab="completed" role="tab" aria-selected="false">Completed <span class="tab-count" id="cntCompleted">0</span></button>
+          <button class="tab-btn" data-tab="bookmarked" role="tab" aria-selected="false">Bookmarked <span class="tab-count" id="cntBookmarked">0</span></button>
+        </div>
+
+        <div class="search-row">
+          <div class="search-box">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input type="search" id="libSearch" placeholder="Search mock #, subject (e.g. Surveying, Soil, AE-4)..." autocomplete="off">
+          </div>
+          <select id="libSubjectFilter" aria-label="Filter by subject">
+            <option value="">All 20 Subjects</option>
+          </select>
+          <select id="libSort" aria-label="Sort mocks">
+            <option value="num-asc">Mock # (Low → High)</option>
+            <option value="num-desc">Mock # (High → Low)</option>
+            <option value="q-desc">Questions (Most)</option>
+            <option value="q-asc">Questions (Fewest)</option>
+            <option value="recent">Recently Opened</option>
+            <option value="score-asc">Score (Lowest first)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Mock Cards Grid -->
+      <section id="mockGrid" class="mock-grid" aria-live="polite"></section>
+      <div id="mockEmpty" class="empty-state" hidden>
+        <p>No mocks match your current filter.</p>
+        <button class="btn btn-secondary" id="clearFiltersBtn">Reset filters</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== EXAM VIEW ==================== -->
+  <div id="examView" class="view" hidden>
+    <header class="exam-header">
+      <div class="exam-header-inner">
+        <div class="exam-left">
+          <button class="icon-btn" id="backToLibBtn" title="Back to Mock Library" aria-label="Back to library">
+            <svg class="ic"><use href="#i-back"/></svg>
+          </button>
+          <div class="exam-title-wrap">
+            <div class="exam-title-row">
+              <span class="exam-mock-badge" id="examBadge">MOCK 1</span>
+              <h2 id="examTitle">Full Mock 1</h2>
+            </div>
+            <div class="exam-sub-row">
+              <span id="examModeLabel" class="mode-pill">Exam Mode</span>
+              <span class="exam-meta-sep">&middot;</span>
+              <span id="examAttemptMeta" class="tabular">0/80</span>
+              <span id="examScoreMetaWrap" hidden><span class="exam-meta-sep">&middot;</span> <span class="score-label">Score: </span><strong id="examScoreMeta" class="tabular">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-right">
+          <div class="timer-pill" id="timerPill" title="Time remaining (click pause to pause)">
+            <svg class="ic"><use href="#i-clock"/></svg>
+            <span id="timerText" class="tabular">96:00</span>
+            <button class="timer-pause-btn" id="timerPauseBtn" title="Pause / Resume timer" aria-label="Pause timer">
+              <svg class="ic-sm"><use href="#i-pause"/></svg>
+            </button>
+          </div>
+
+          <button class="icon-btn hide-narrow" id="quickLayoutBtn" title="Switch Layout (Auto / Split / Focus / Paper)" aria-label="Switch layout">
+            <svg class="ic"><use href="#i-landscape"/></svg>
+          </button>
+          <button class="icon-btn" id="examSettingsBtn" title="Display &amp; Exam Settings" aria-label="Settings">
+            <svg class="ic"><use href="#i-settings"/></svg>
+          </button>
+          <button class="icon-btn palette-toggle-btn" id="paletteToggleBtn" title="Question Palette (P)" aria-label="Toggle question palette">
+            <svg class="ic"><use href="#i-grid"/></svg>
+          </button>
+          <button class="btn btn-primary btn-sm" id="submitExamBtn">Submit</button>
+        </div>
+      </div>
+      <div class="exam-progress-track" aria-hidden="true">
+        <div class="exam-progress-fill" id="examProgressFill" style="width:0%"></div>
+      </div>
+    </header>
+
+    <!-- Sub-banner shown when paused, submitted, or in review/retry -->
+    <div id="examBanner" class="exam-banner" hidden></div>
+
+    <!-- Main Exam Workspace (CSS switches cleanly between Split / Focus / Paper) -->
+    <div class="exam-workspace" id="examWorkspace">
+      <!-- Question Stage -->
+      <main class="exam-stage" id="examStage">
+        <!-- Results Summary Panel (shown after submit) -->
+        <section id="resultSummary" class="result-summary" hidden></section>
+
+        <!-- Review / Paper Filter Bar -->
+        <div id="stageFilterBar" class="stage-filter-bar" hidden>
+          <div class="filter-chips" id="stageFilterChips"></div>
+          <span class="filter-count tabular" id="stageFilterCount"></span>
+        </div>
+
+        <!-- Single Question Container (Focus & Split modes) -->
+        <article id="singleQuestionCard" class="q-card"></article>
+
+        <!-- All Questions Container (Scroll Paper mode) -->
+        <div id="paperQuestionsList" class="paper-list" hidden></div>
+
+        <!-- Inline Footer Nav for Landscape Split & Focus desktop -->
+        <div id="stageInlineNav" class="stage-inline-nav">
+          <button class="btn btn-ghost" id="prevInlineBtn"><svg class="ic"><use href="#i-back"/></svg> Previous</button>
+          <div class="stage-inline-center">
+            <button class="btn btn-secondary btn-sm" id="markInlineBtn"><svg class="ic-sm"><use href="#i-star"/></svg> <span>Mark</span></button>
+            <button class="btn btn-secondary btn-sm" id="clearInlineBtn"><svg class="ic-sm"><use href="#i-clear"/></svg> <span>Clear</span></button>
+            <button class="btn btn-secondary btn-sm" id="bookmarkInlineBtn" title="Bookmark question (B)"><svg class="ic-sm"><use href="#i-bookmark"/></svg> <span>Save</span></button>
+          </div>
+          <button class="btn btn-primary" id="nextInlineBtn"><span>Next</span> <svg class="ic"><use href="#i-next"/></svg></button>
+        </div>
+      </main>
+
+      <!-- Palette Backdrop (Portrait drawer / small viewports) -->
+      <div id="paletteBackdrop" class="palette-backdrop" hidden></div>
+
+      <!-- Question Palette Sidebar / Slide-up Drawer -->
+      <aside id="palettePanel" class="palette-panel" aria-label="Question palette">
+        <div class="palette-handle" aria-hidden="true"></div>
+        <div class="palette-head">
+          <div>
+            <h3>Question Palette</h3>
+            <p class="palette-sub tabular" id="paletteSub">0 of 80 answered</p>
+          </div>
+          <div class="palette-head-actions">
+            <button class="icon-btn icon-btn-sm hide-narrow" id="paletteSwapBtn" title="Move palette Left / Right" aria-label="Swap palette side">
+              <svg class="ic-sm"><use href="#i-swap"/></svg>
+            </button>
+            <button class="icon-btn icon-btn-sm" id="paletteCloseBtn" title="Close palette" aria-label="Close palette">
+              <svg class="ic-sm"><use href="#i-x"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="palette-legend" id="paletteLegend"></div>
+
+        <div class="palette-filters" id="paletteFilters">
+          <button class="chip active" data-pf="all">All</button>
+          <button class="chip" data-pf="unanswered">Unanswered</button>
+          <button class="chip" data-pf="marked">Marked</button>
+          <button class="chip" data-pf="bookmarked">Saved</button>
+          <button class="chip" data-pf="wrong" id="pfWrongChip" hidden>Wrong</button>
+        </div>
+
+        <div class="palette-grid-wrap">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="palette-foot">
+          <button class="btn btn-ghost btn-sm" id="paletteResetBtn">Reset</button>
+          <button class="btn btn-primary btn-sm" id="paletteSubmitBtn">Submit Mock</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Thumb-Friendly Bottom Action Bar (Portrait / Focus Mobile) -->
+    <nav class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Question navigation">
+      <button class="mbar-btn" id="mPrevBtn" aria-label="Previous question">
+        <svg class="ic"><use href="#i-back"/></svg>
+        <span>Prev</span>
+      </button>
+      <button class="mbar-btn" id="mMarkBtn" aria-label="Mark for review">
+        <svg class="ic"><use href="#i-star"/></svg>
+        <span>Mark</span>
+      </button>
+      <button class="mbar-btn mbar-center" id="mPaletteBtn" aria-label="Open question palette">
+        <svg class="ic"><use href="#i-grid"/></svg>
+        <span id="mCounter" class="tabular">1 / 80</span>
+      </button>
+      <button class="mbar-btn" id="mClearBtn" aria-label="Clear answer">
+        <svg class="ic"><use href="#i-clear"/></svg>
+        <span>Clear</span>
+      </button>
+      <button class="mbar-btn mbar-primary" id="mNextBtn" aria-label="Next question">
+        <span>Next</span>
+        <svg class="ic"><use href="#i-next"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Pre-Test Start / Resume Modal -->
+  <div id="startModal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="startModalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="modal-badge" id="startModalBadge">FULL MOCK</span>
+          <h3 id="startModalTitle">Full Mock 1</h3>
+        </div>
+        <button class="icon-btn icon-btn-sm" data-close="startModal" aria-label="Close"><svg class="ic-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="startModalDesc"></p>
+        <div class="start-specs" id="startModalSpecs"></div>
+
+        <div class="setting-group">
+          <label class="setting-label">Test Mode</label>
+          <div class="segmented" id="startModeSeg">
+            <button type="button" data-val="exam" class="active">Exam Mode</button>
+            <button type="button" data-val="practice">Practice Mode</button>
+          </div>
+          <p class="setting-hint" id="startModeHint">Answers stay hidden until you submit. Change or clear anytime.</p>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Negative Marking (&minus;0.25)</div>
+            <div class="setting-hint">+1 correct / &minus;0.25 wrong / 0 skipped (CS Power CBT rule)</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="startNegToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Layout Orientation</label>
+          <div class="segmented segmented-4" id="startLayoutSeg">
+            <button type="button" data-val="auto" class="active">Auto</button>
+            <button type="button" data-val="split">Split</button>
+            <button type="button" data-val="focus">Portrait</button>
+            <button type="button" data-val="paper">Scroll</button>
+          </div>
+          <p class="setting-hint">Auto uses Split view on Desktop/Landscape and focused card + drawer on Portrait.</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="startResetBtn" hidden>Start Fresh</button>
+        <a class="btn btn-ghost" id="startOrigLink" target="_blank" rel="noopener">Original HTML</a>
+        <button class="btn btn-primary" id="startConfirmBtn">Start Mock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Sheet / Drawer -->
+  <div id="settingsModal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h3 id="settingsTitle">Display &amp; Exam Settings</h3>
+        <button class="icon-btn icon-btn-sm" data-close="settingsModal" aria-label="Close"><svg class="ic-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label class="setting-label">Layout Mode (Portrait / Landscape)</label>
+          <div class="segmented segmented-4" id="setLayoutSeg">
+            <button type="button" data-val="auto">Auto</button>
+            <button type="button" data-val="split">Split</button>
+            <button type="button" data-val="focus">Portrait</button>
+            <button type="button" data-val="paper">Scroll</button>
+          </div>
+          <p class="setting-hint">Override orientation anytime — great for vertical monitors or tablet split-screen.</p>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Theme</label>
+          <div class="segmented" id="setThemeSeg">
+            <button type="button" data-val="dark">Dark</button>
+            <button type="button" data-val="light">Paper Light</button>
+            <button type="button" data-val="sepia">Sepia</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-row-compact">
+            <label class="setting-label">Reading Size</label>
+            <span class="tabular setting-val" id="fontSizeVal">16px</span>
+          </div>
+          <div class="font-control">
+            <button type="button" class="btn btn-secondary btn-sm" id="fontDecBtn">A&minus;</button>
+            <input type="range" id="fontRange" min="14" max="21" step="1" value="16" aria-label="Font size">
+            <button type="button" class="btn btn-secondary btn-sm" id="fontIncBtn">A+</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Test Mode <span class="setting-hint-inline" id="setModeLockHint"></span></label>
+          <div class="segmented" id="setModeSeg">
+            <button type="button" data-val="exam">Exam Mode</button>
+            <button type="button" data-val="practice">Practice Mode</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Negative Marking (&minus;0.25)</div>
+            <div class="setting-hint">Apply &minus;0.25 penalty per wrong answer</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setNegToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Show Source Paper in Exam</div>
+            <div class="setting-hint">Hide for a pure blind CBT exam feel</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setSourceToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Auto-advance on Option Tap</div>
+            <div class="setting-hint">Move to next question in Exam mode (Portrait/Focus)</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setAutoAdvToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row hide-narrow">
+          <div>
+            <div class="setting-label">Palette Position (Split View)</div>
+            <div class="setting-hint">Switch sidebar between right and left</div>
+          </div>
+          <div class="segmented" style="width:150px" id="setPalSideSeg">
+            <button type="button" data-val="left">Left</button>
+            <button type="button" data-val="right">Right</button>
+          </div>
+        </div>
+
+        <div class="setting-divider"></div>
+        <div class="shortcuts-mini hide-narrow">
+          <div class="setting-label" style="margin-bottom:8px">Keyboard Shortcuts</div>
+          <div class="shortcut-grid">
+            <span><kbd>1–4</kbd> or <kbd>A–D</kbd></span><span>Select option</span>
+            <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> / <kbd>J</kbd> <kbd>K</kbd></span><span>Prev / Next</span>
+            <span><kbd>M</kbd></span><span>Mark for review</span>
+            <span><kbd>B</kbd></span><span>Bookmark question</span>
+            <span><kbd>C</kbd></span><span>Clear answer</span>
+            <span><kbd>P</kbd></span><span>Toggle palette</span>
+            <span><kbd>Space</kbd></span><span>Pause / Resume timer</span>
+            <span><kbd>Esc</kbd></span><span>Close overlay</span>
+          </div>
+        </div>
+
+        <div class="modal-actions-row">
+          <button class="btn btn-danger-ghost btn-sm" id="setResetMockBtn"><svg class="ic-sm"><use href="#i-refresh"/></svg> Reset This Mock</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="modal-overlay" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+      <div class="modal-head">
+        <h3 id="submitModalTitle">Submit Mock?</h3>
+        <button class="icon-btn icon-btn-sm" data-close="submitModal" aria-label="Close"><svg class="ic-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body" id="submitModalBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" data-close="submitModal">Keep Attempting</button>
+        <button class="btn btn-primary" id="confirmSubmitBtn">Submit &amp; See Result</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div id="confirmModal" class="modal-overlay" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-head">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <button class="icon-btn icon-btn-sm" data-close="confirmModal" aria-label="Close"><svg class="ic-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="modal-desc"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" data-close="confirmModal">Cancel</button>
+        <button class="btn btn-danger" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backupModal" class="modal-overlay" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+      <div class="modal-head">
+        <h3 id="backupTitle">Backup &amp; Restore Progress</h3>
+        <button class="icon-btn icon-btn-sm" data-close="backupModal" aria-label="Close"><svg class="ic-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">All progress is stored automatically in this browser. Export a JSON file to sync between your phone and desktop.</p>
+        <div class="backup-actions">
+          <button class="btn btn-primary" id="exportProgressBtn"><svg class="ic-sm"><use href="#i-download"/></svg> Export Progress JSON</button>
+          <label class="btn btn-secondary file-btn">
+            <svg class="ic-sm"><use href="#i-upload"/></svg> Import Progress JSON
+            <input type="file" id="importProgressInput" accept=".json,application/json" hidden>
+          </label>
+        </div>
+        <div class="setting-divider"></div>
+        <button class="btn btn-danger-ghost btn-sm" id="clearAllProgressBtn" style="width:100%">Clear All Saved Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bookmarked Questions Drawer / Modal -->
+  <div id="bookmarksModal" class="modal-overlay" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="bookmarksTitle">
+      <div class="modal-head">
+        <h3 id="bookmarksTitle">Saved &amp; Bookmarked Questions</h3>
+        <button class="icon-btn icon-btn-sm" data-close="bookmarksModal" aria-label="Close"><svg class="ic-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body" id="bookmarksList"></div>
+    </div>
+  </div>
+
+  <!-- Figure Zoom Lightbox -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Zoomed figure">
+    <div class="lightbox-bar">
+      <span>Tap image to zoom &middot; Esc to close</span>
+      <div>
+        <button class="icon-btn icon-btn-sm" id="lbZoomBtn" title="Toggle zoom"><svg class="ic-sm"><use href="#i-zoom"/></svg></button>
+        <button class="icon-btn icon-btn-sm" id="lbCloseBtn" title="Close"><svg class="ic-sm"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="lightbox-scroll" id="lbScroll">
+      <img id="lbImg" alt="Question figure">
+    </div>
+  </div>
+
+  <!-- Account & Sync Modal -->
+  <div id="accountModal" class="modal-overlay" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <div class="modal-head">
+        <h3 id="accountTitle">Account &amp; Cloud Sync</h3>
+        <button class="icon-btn icon-btn-sm" data-close="accountModal" aria-label="Close"><svg class="ic-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="account-card">
+          <div class="account-avatar account-avatar-lg" id="accAvatarLg">U</div>
+          <div class="account-info">
+            <strong id="accName">Student</strong>
+            <span id="accEmail">you@example.com</span>
+            <span class="sync-badge" id="accSyncStatus">● Synced</span>
+          </div>
+        </div>
+        <div class="backup-actions" id="accCloudActions">
+          <button class="btn btn-secondary" id="accSyncNowBtn"><svg class="ic-sm"><use href="#i-refresh"/></svg> Sync Now</button>
+          <button class="btn btn-secondary" id="accChangePassBtn">Change Password</button>
+        </div>
+        <button class="btn btn-danger-ghost" id="accSignOutBtn" style="width:100%">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Recovery / Update Modal -->
+  <div id="passwordModal" class="modal-overlay" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="passModalTitle">
+      <div class="modal-head">
+        <h3 id="passModalTitle">Set New Password</h3>
+        <button class="icon-btn icon-btn-sm" data-close="passwordModal" aria-label="Close"><svg class="ic-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <form id="passForm" class="modal-body">
+        <div class="auth-field">
+          <label for="newPassInput">New Password</label>
+          <input type="password" id="newPassInput" placeholder="Minimum 6 characters" required minlength="6" autocomplete="new-password">
+        </div>
+        <div id="passAlert" class="auth-alert" hidden role="alert"></div>
+        <button type="submit" class="btn btn-primary" id="savePassBtn" style="width:100%">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts (pinned local Supabase + KaTeX bundles; works offline & on Vercel) -->
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/auto-render.min.js"></script>
+  <script src="vendor/supabase/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth-sync.js"></script>
+  <script src="data/catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

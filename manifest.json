@@ -1,0 +1,19 @@
+{
+  "name": "AE Civil PYQ Mock Suite",
+  "short_name": "AE PYQ Mocks",
+  "description": "39 AE Civil previous-year mocks (2,682 questions) with Portrait & Landscape CBT UI and cloud sync.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

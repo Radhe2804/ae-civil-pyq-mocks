@@ -1,0 +1,7 @@
+# Original standalone HTML mocks (large archives; keep locally, don't bloat repo)
+pyq-mock-*.html
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*
