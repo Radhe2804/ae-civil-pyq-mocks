@@ -106,6 +106,8 @@
   flex-direction: column;
   gap: 16px;
   min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .rev-mobile-pills {
@@ -118,17 +120,24 @@
 .rev-mobile-pills::-webkit-scrollbar { display: none; }
 
 .rev-toolbar {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
   gap: 10px;
   align-items: center;
+  flex-wrap: wrap;
+}
+.rev-search { flex: 1; min-width: 220px; }
+.rev-view-seg {
+  display: inline-flex;
+  gap: 3px;
+  flex-shrink: 0;
 }
 .rev-view-seg button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 7px 11px;
+  gap: 6px;
+  padding: 7px 14px;
+  white-space: nowrap;
 }
 
 .rev-filters {
@@ -163,13 +172,15 @@
 .rev-hero-stat span { color: var(--text-muted); }
 
 /* Master Formula Charts */
-.rev-charts-section { display: flex; flex-direction: column; gap: 14px; }
+.rev-charts-section { display: flex; flex-direction: column; gap: 14px; min-width: 0; max-width: 100%; }
 .chart-card {
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 .chart-card-head {
   padding: 11px 16px;
@@ -197,7 +208,7 @@
   letter-spacing: 0.05em;
   color: var(--accent-text);
 }
-.chart-table-wrap { overflow-x: auto; }
+.chart-table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 .chart-table { width: 100%; border-collapse: collapse; font-size: calc(var(--q-font-size) - 1.5px); }
 .chart-table th, .chart-table td {
   padding: 9px 14px;
@@ -231,7 +242,7 @@
 .rev-section-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--text-muted); }
 
 /* Revision Cards Grid */
-.rev-points-section { display: flex; flex-direction: column; gap: 12px; }
+.rev-points-section { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 100%; }
 .rev-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
@@ -351,6 +362,8 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 .rev-data-table { width: 100%; border-collapse: collapse; font-size: calc(var(--q-font-size) - 2px); }
 .rev-data-table th, .rev-data-table td {
@@ -425,14 +438,27 @@
 
 /* Responsive Portrait / Narrow */
 @media (max-width: 920px) {
-  .rev-shell { grid-template-columns: 1fr; }
+  .rev-shell { grid-template-columns: minmax(0, 1fr); }
   .rev-sidebar { display: none; }
-  .rev-mobile-pills { display: flex; }
+  .rev-mobile-pills { display: flex; max-width: 100%; }
   .rev-main { padding: 12px 12px calc(32px + var(--safe-b)); gap: 12px; }
-  .rev-toolbar { grid-template-columns: 1fr; }
-  .rev-cards-grid { grid-template-columns: 1fr; }
+  .rev-toolbar { flex-direction: column; align-items: stretch; }
+  .rev-search { min-width: 0; width: 100%; }
+  .rev-view-seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .rev-cards-grid { grid-template-columns: minmax(0, 1fr); }
   .rev-count { margin-left: 0; width: 100%; }
-  .chart-table td:first-child { min-width: 110px; }
+}
+
+@media (max-width: 640px) {
+  /* Stack Master Formula Chart rows cleanly in Portrait so zero sideways scrolling! */
+  .chart-table thead { display: none; }
+  .chart-table, .chart-table tbody, .chart-table tr, .chart-table td { display: block; width: 100% !important; min-width: 0 !important; }
+  .chart-table tr { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .chart-table tr:last-child { border-bottom: none; }
+  .chart-table td { padding: 2px 0; border-bottom: none; }
+  .chart-table td:first-child { font-size: 13px; color: var(--accent-text); margin-bottom: 3px; }
+  .chart-table td:nth-child(2) { font-size: 14px; overflow-x: auto; padding: 2px 0; }
+  .chart-table td:nth-child(3) { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 }
 
 @media (max-width: 520px) {
