@@ -1,6 +1,7 @@
 # Keep original 31.9 MB standalone HTML mock archives out of Vercel deployment
 pyq-mock-*.html
 build-data.js
+build-revision.js
 supabase-schema.sql
 *.md
 .git

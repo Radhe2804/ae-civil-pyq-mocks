@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f17">
+  <title>AE Civil — Formula Charts &amp; Complete Revision Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="revision.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="r-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></symbol>
+      <symbol id="r-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></symbol>
+      <symbol id="r-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+      <symbol id="r-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="r-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+      <symbol id="r-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+      <symbol id="r-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+      <symbol id="r-star-fill" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+      <symbol id="r-formula" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l7 8-7 8h12"/></symbol>
+      <symbol id="r-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="r-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/></symbol>
+      <symbol id="r-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></symbol>
+      <symbol id="r-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 5v14"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Sticky Header -->
+  <header class="rev-header">
+    <div class="rev-header-inner">
+      <div class="rev-left">
+        <a href="index.html" class="icon-btn" title="Back to Mock Library" aria-label="Back to mocks">
+          <svg class="ic"><use href="#r-back"/></svg>
+        </a>
+        <div class="brand-text">
+          <h1>Formula &amp; Revision Hub</h1>
+          <p id="revSubtitle">20 Subjects &middot; 2,682 PYQ Points &middot; Nothing Missed</p>
+        </div>
+      </div>
+
+      <div class="rev-actions">
+        <button class="btn btn-secondary btn-sm hide-narrow" id="revFontDec" title="Smaller text">A&minus;</button>
+        <button class="btn btn-secondary btn-sm hide-narrow" id="revFontInc" title="Larger text">A+</button>
+        <button class="icon-btn" id="revThemeBtn" title="Switch theme (Dark / Light / Sepia)" aria-label="Switch theme">
+          <svg class="ic"><use href="#r-sun"/></svg>
+        </button>
+        <button class="icon-btn" id="revPrintBtn" title="Print / Save PDF Formula Sheet" aria-label="Print sheet">
+          <svg class="ic"><use href="#r-print"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="exam-progress-track" aria-hidden="true">
+      <div class="exam-progress-fill" id="revGlobalBar" style="width:0%"></div>
+    </div>
+  </header>
+
+  <div class="rev-shell">
+    <!-- Desktop Subject Sidebar -->
+    <aside class="rev-sidebar" aria-label="Syllabus subjects">
+      <div class="rev-sidebar-head">
+        <span>Syllabus (AE-1 → AE-20)</span>
+        <span class="tabular" id="revGlobalPct">0%</span>
+      </div>
+      <nav id="revSubjectNav" class="rev-subject-nav"></nav>
+    </aside>
+
+    <!-- Main Revision Content -->
+    <main class="rev-main">
+      <!-- Mobile Portrait Subject Pills -->
+      <div class="rev-mobile-pills" id="revMobilePills" role="tablist" aria-label="Subjects"></div>
+
+      <!-- Search + Filter + View Toolbar -->
+      <section class="rev-toolbar">
+        <div class="search-box rev-search">
+          <svg class="ic"><use href="#r-search"/></svg>
+          <input type="search" id="revSearch" placeholder="Search formula, IS code, trap, topic (e.g. IS 456, Rankine, BOD, 1974)..." autocomplete="off">
+        </div>
+        <div class="rev-view-seg segmented" id="revViewSeg" role="tablist" aria-label="Display mode">
+          <button type="button" data-view="cards" class="active"><svg class="ic-sm"><use href="#r-cards"/></svg> <span>Cards</span></button>
+          <button type="button" data-view="table"><svg class="ic-sm"><use href="#r-table"/></svg> <span>Chart</span></button>
+          <button type="button" data-view="flash"><svg class="ic-sm"><use href="#r-flip"/></svg> <span>Flashcards</span></button>
+        </div>
+      </section>
+
+      <!-- Filter Chips -->
+      <section class="rev-filters" id="revFilters">
+        <button class="chip active" data-rf="all">All Points</button>
+        <button class="chip" data-rf="formula">Formulas &amp; Equations</button>
+        <button class="chip" data-rf="numerical">Numerical</button>
+        <button class="chip" data-rf="hard">Hard</button>
+        <button class="chip" data-rf="unrevised">Unrevised</button>
+        <button class="chip" data-rf="pinned">Pinned ★</button>
+        <span class="rev-count tabular" id="revCount"></span>
+      </section>
+
+      <!-- Subject Hero Banner -->
+      <section class="rev-hero" id="revHero"></section>
+
+      <!-- Section A: Curated Master Formula Chart(s) -->
+      <section id="revChartsSection" class="rev-charts-section"></section>
+
+      <!-- Section B: All PYQ Important Points -->
+      <section id="revPointsSection" class="rev-points-section">
+        <div class="rev-section-head" id="revPointsHead">
+          <div>
+            <h3>Every PYQ Important Point &amp; Exam Trap</h3>
+            <p>100% unique coverage from all 39 mocks — nothing missed.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="revMarkAllBtn">Mark Visible Revised</button>
+        </div>
+
+        <div id="revCardsContainer" class="rev-cards-grid"></div>
+        <div id="revTableContainer" class="rev-table-wrap" hidden></div>
+        <div id="revFlashContainer" class="rev-flash-wrap" hidden></div>
+
+        <div class="rev-load-more" id="revLoadMoreWrap" hidden>
+          <button class="btn btn-secondary" id="revLoadMoreBtn">Load More Points</button>
+          <button class="btn btn-ghost" id="revShowAllBtn">Show All (Print-ready)</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="revToast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/auto-render.min.js"></script>
+  <script src="data/formula-charts.js"></script>
+  <script src="data/revision.js"></script>
+  <script src="revision.js"></script>
+</body>
+</html>

@@ -1,10 +1,13 @@
 /* Offline-first Service Worker for Android / Desktop PWA install */
-const CACHE_NAME = 'ae-pyq-mocks-v1';
+const CACHE_NAME = 'ae-pyq-mocks-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './revision.html',
+  './revision.css',
+  './revision.js',
   './supabase-config.js',
   './auth-sync.js',
   './manifest.json',
@@ -14,6 +17,8 @@ const CORE_ASSETS = [
   './vendor/katex/auto-render.min.js',
   './vendor/supabase/supabase.min.js',
   './data/catalog.js',
+  './data/formula-charts.js',
+  './data/revision.js',
 ];
 
 self.addEventListener('install', (event) => {
